@@ -1,6 +1,6 @@
 test_id,check,expected,actual,status,evidence,action
-T1,"500 source rows expected; no duplicate assigned IDs.","Pass","","NOT_RUN","",""
-T2,"Paid 0/1/unknown; zero/missing reach excluded from rate.","Pass","","NOT_RUN","",""
-T3,"Numerator and denominator use same valid cohort; weighted rate rather than mean of rates.","Pass","","NOT_RUN","",""
-T4,"Groups with fewer than 10 eligible posts flagged.","Pass","","NOT_RUN","",""
-T5,"Reconcile totals to source and manually calculate five post checks.","Pass","","NOT_RUN","",""
+T1,"Exactly 500 original records, assigned post_id unique; no duplicate IDs; retained+excluded reconciles to 500.","Exactly 500 original records, assigned post_id unique; no duplicate IDs; retained+excluded reconciles to 500.","","NOT_RUN","",""
+T2,"Known paid values only 0/1; other or missing explicitly Unknown; missing/invalid engaged and nonpositive reach excluded from paired KPI counts.","Known paid values only 0/1; other or missing explicitly Unknown; missing/invalid engaged and nonpositive reach excluded from paired KPI counts.","","NOT_RUN","",""
+T3,"For every eligible aggregate, sum engaged / sum reach of identical rows; reconcile denominators and counts, ratio tolerance 0.0001. Do not treat sum reach as unique audience.","For every eligible aggregate, sum engaged / sum reach of identical rows; reconcile denominators and counts, ratio tolerance 0.0001. Do not treat sum reach as unique audience.","","NOT_RUN","",""
+T4,"Valid_posts ≥10 for ranking; show all smaller groups as ineligible; four time bands or explicit Unknown, no timezone assumptions.","Valid_posts ≥10 for ranking; show all smaller groups as ineligible; four time bands or explicit Unknown, no timezone assumptions.","","NOT_RUN","",""
+T5,"Five source-row checks (including missing where present), report baseline comparison and no ROI or causal lift claim.","Five source-row checks (including missing where present), report baseline comparison and no ROI or causal lift claim.","","NOT_RUN","",""

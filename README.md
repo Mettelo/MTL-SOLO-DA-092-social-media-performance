@@ -2,17 +2,17 @@
 
 **Project:** MTL-SOLO-DA-092 · **Solo** · Marketing · digital marketing analyst · **Level:** beginner–intermediate · **Estimated effort:** 6–8 hours
 
-## 1. The case study
+## 1. The problem you will solve
+You are a solo analyst reporting to the **Marketing Manager** in a simulated commission using real published data.
 
-You are the analyst commissioned by the **Marketing Manager**. A brand wants to choose the content formats for its next campaign calendar using historical post performance, without claiming that paid promotion caused engagement.
+A cosmetics marketing manager has capacity for two content experiments next month. They need to move beyond raw likes and distinguish higher engagement relative to exposure from simple paid amplification. The source is observational and historical, so the deliverable must identify plausible tests, not claim a causal lift.
 
-**Business decision:** Recommend two formats or publishing segments for a controlled next-campaign test.
-
-This is a simulated business commission using real public data, not a claim of work commissioned by the data publisher. One participant owns all stages; no team, paid cloud service or advanced machine learning is required.
+**Decision and success outcome:** Rank content formats separately by paid/unpaid using weighted engaged-users/reach among groups with at least 10 valid posts. Select the highest eligible format/paid segment and a contrasting eligible format or time band; where possible control paid status. Propose a 4-week randomised or balanced scheduling test with measurable engagement-per-reach KPI and baseline, not a guaranteed uplift.
 
 **Scope:** 500 historical Facebook posts from one brand in 2014; observational; no exposure-level user data, spend or revenue.
 
-## 2. Get the data first
+## 2. Get your data before analysis
+
 
 ## Exact input files
 
@@ -35,72 +35,73 @@ Use Download on UCI (15.9 KB); unzip and save dataset_Facebook.csv in data/raw. 
 **Data readiness (31 December 2026):** SOURCE ROUTE IDENTIFIED — original payload has not been downloaded or opened in this workspace. Before participant release, Mettelo should validate the download/import and optionally upload a fixed source pack.
 
 
-Read [download guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md) before importing. If the file is unavailable, follow the fallback above and contact Mettelo only if both routes fail; do not invent the dataset. Raw data goes in `data/raw/`. 
 
-## 3. Questions to answer
 
-Q1 — Which types have high engagement relative to reach?
+Follow [exact download and access guide](data/DOWNLOAD_GUIDE.md) and [data access verification](data/ACCESS_VERIFICATION.md). Open approved files, inspect five source rows/cells, record provenance and source fields, then start analysis. Do not use an unapproved substitute. 
 
-Q2 — How does paid vs unpaid differ within each format?
+## 3. Business questions
+Q1. Which paid/unpaid content-format segments have the highest weighted engagement per reach?
 
-Q3 — Which segments have sufficient sample size?
+Q2. Within a format, what is the paid-vs-unpaid percentage-point difference (if both n≥10)?
 
-Q4 — Which posting time bands are worth testing?
+Q3. What proportion of the 500 posts has sufficient fields and which segments cannot be ranked?
 
-Q5 — How would marketing measure a fair future test?
+Q4. Which time bands have high enough reach-normalised engagement and n≥10?
 
-## 4. How to complete the project
+Q5. Which two controlled publishing experiments should marketing conduct?
 
-1. Import semicolon CSV; preserve row ID; profile missing Paid, reach and interactions; distinguish unknown paid from unpaid.
-2. Calculate engaged users/reach for valid positive-reach posts; group by content type and paid status; use sum(engaged users)/sum(reach) on same valid cohort.
-3. Compare volume and median interactions; suppress decision ranking for groups with fewer than 10 valid posts.
-4. Check time-of-day and month descriptively and paid/unpaid within type; report missing data counts.
-5. Recommend two content tests with KPI, target and measurement period; do not imply causality or ROI.
+## 4. How to complete it
+1. Excel: Data > From Text/CSV, choose semicolon; set Paid missing to Unknown; add sequential post_id rather than treating repeated values as duplicate posts.
+2. Create valid_rate flag and a helper column for eligible reach and engaged; use PivotTable with sums and counts, then divide sum engaged by sum reach; not average post rate. Bucket hours with INT(hour/6) or IF logic.
+3. Build a content-type by paid pivot and time-band by paid pivot; median interactions computed from valid observed interactions, with sample count shown in report.
 
-**Illustrative calculation (fictional numbers):** Group with 120 engaged users and 2,000 reach has 6% engagement per reach; this is not unique audience across posts.
+Illustrative example (fictional numbers): Group with 120 engaged users and 2,000 reach has 6% engagement per reach; this is not unique audience across posts.
 
-Recommended tools: Excel/LibreOffice for small CSVs, Power Query for JSON and workbooks, or Python/pandas or SQL. Choose one reproducible workflow; Power BI is optional for visuals, not a requirement.
+Tools: Excel/Power Query, Python or SQL; one reproducible approach is sufficient. Power BI optional. [Detailed analysis/output specification](project/ANALYSIS_SPECIFICATION.md) and [local build guide](project/LOCAL_BUILD_GUIDE.md).
 
 ## 5. Deliverables
-
-| ID | Deliverable and exact submission location | Minimum acceptance |
+| ID | Required files | Specific acceptance evidence |
 |---|---|---|
-| D1 | `docs/01-discovery/analysis_plan.md` + completed `data/source_manifest.csv` | Decision, Q1–Q5, scope, source URLs, actual download date and version, row counts, exclusions and data limitations. |
-| D2 | `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql` plus import/run instructions; `data/processed/clean_data.csv` | Repeatable source-to-clean-to-output workflow; cleaned grain: one post; assign source-row post_id; fields as specified below. |
-| D3 | `outputs/summary.csv` + `outputs/report.pdf` (or `report.md`) + editable analysis file | All Q1–Q5 answered with correct values, counts, denominators; three relevant visuals: Format engagement comparison, paid vs unpaid, posting time bands. |
-| D4 | `docs/03-validation/test_results.csv` + `outputs/quality_log.csv` | T1–T5 passed or exception justified; at least five traced source checks; corrections/exclusions logged. |
-| D5 | `outputs/recommendations.md` | 2–3 decision-ready actions, each with evidence, owner, timeframe, follow-up KPI and limitation. |
-| D6 | `submission/FINAL_SUBMISSION.md` | Link to own repo/workspace; run instructions, file links, source credit and self-assessment; no raw restricted files. |
+| D1 | `docs/01-discovery/requirements.md`, `data/metadata/SOURCE_MANIFEST.md`, `data/source_manifest.csv` | Stakeholder, decision, Q1–Q5, scope/field mapping; filenames, source/version, retrieval date, size/hash, row counts, five source checks and licence/portal access. |
+| D2 | Editable `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql`; `data/processed/clean_data.csv`; `docs/02-implementation/method_log.md` | Reproducible from approved source, grain one post; assign source-row post_id; all filters/formulas/exclusion logic documented. |
+| D3 | `outputs/summary.csv`, `outputs/time_band_summary.csv`, `outputs/format_test_plan.csv`, `outputs/data_quality.csv`, `outputs/quality_log.csv`, `outputs/report.pdf` or `outputs/report.md` | Exactly specified headers/rows and all five questions answered quantitatively. Three required visuals (below) and source/period/units/denominators labelled. |
+| D4 | `docs/03-validation/test_results.csv`, `docs/03-validation/source_spot_checks.csv` | T1–T5 expected, actual, evidence, pass/fail/blocked and disposition; ≥5 independent checks, no unresolved material issue. |
+| D5 | `docs/04-handover/recommendation.md` | Apply stated prioritisation rule; actual value, comparator, linked evidence, owner, next step, due date or timeframe, follow-up metric and limitation for each proposed review. |
+| D6 | `submission/FINAL_SUBMISSION.md`, `CONTRIBUTIONS.md` | Assigned delivery repository under Mettelo, exact final commit SHA/tag, artifact links, source/AI disclosure and repeatability instructions. |
 
-Clean CSV columns: `post_id,type,category,month,weekday,hour,paid,reach,engaged_users,interactions`.
+### Exact CSV outputs
 
-Summary CSV columns: `segment_type,segment,paid,posts,total_reach,total_engaged,engagement_per_reach,median_interactions,eligible`.
+| Path | Columns in order | Grain/required coverage |
+|---|---|---|
+| `data/processed/clean_data.csv` | `post_id,type,category,month,weekday,hour,paid,reach,engaged_users,interactions` | one post; assign source-row post_id |
+| `outputs/summary.csv` | `segment_type,segment,paid,posts,valid_posts,total_reach,total_engaged,engagement_per_reach,median_interactions,eligible` | format × paid category; segment_type = format; retain small/unknown groups |
+| `outputs/time_band_summary.csv` | `hour_band,paid,posts,valid_posts,total_reach,total_engaged,engagement_per_reach,eligible` | Use 00–05,06–11,12–17,18–23 inclusive; Unknown if missing. All three paid groups retained. |
+| `outputs/format_test_plan.csv` | `test_id,format,paid_status,comparison,baseline_rate,eligible_posts,primary_kpi,test_window,control,decision_rule` | Exactly two proposed tests if evidence allows; otherwise document the restriction. |
+| `outputs/data_quality.csv` | `check_id,input_count,retained_count,excluded_count,missing_count,reason,unit` | One row per meaningful filter or quality check; don't add overlapping counts. |
+| `outputs/quality_log.csv` | `check_id,issue,affected_rows,action,evidence` | One row per material issue or empty header if none. |
+| `docs/03-validation/source_spot_checks.csv` | `check_id,source_file,source_locator,metric,expected,actual,status,evidence` | At least five independent checks. |
 
-Quality log columns: `check_id,issue,affected_rows,action,evidence`.
+Use blank CSV cells for not available, not zero. Record units: percentages as proportions unless header says pct/pp; `*_pp` is percentage-point number, `*_pct` is percentage number. Do not round before calculation; display in suitable units, with rounding noted.
 
+### Decision pack
+- One-page decision summary, followed by methods, data quality and limitations (2–4 pages total or equivalent Markdown).
+- Chart 1: Weighted engagement by format and paid flag (eligible n shown).
+- Chart 2: Reach vs engaged by format (same valid cohort).
+- Chart 3: Time-band weighted rate, paid status and sample count.
+- Each conclusion links to a relevant table/chart and numerical result, with scope/denominator.
+- Provide editable source, not screenshot-only. Supporting tables must be exports of the analysis or traceable calculations.
 
-## 6. Acceptance and success
+## 6. Acceptance criteria
+- T1: Exactly 500 original records, assigned post_id unique; no duplicate IDs; retained+excluded reconciles to 500.
+- T2: Known paid values only 0/1; other or missing explicitly Unknown; missing/invalid engaged and nonpositive reach excluded from paired KPI counts.
+- T3: For every eligible aggregate, sum engaged / sum reach of identical rows; reconcile denominators and counts, ratio tolerance 0.0001. Do not treat sum reach as unique audience.
+- T4: Valid_posts ≥10 for ranking; show all smaller groups as ineligible; four time bands or explicit Unknown, no timezone assumptions.
+- T5: Five source-row checks (including missing where present), report baseline comparison and no ROI or causal lift claim.
 
-T1 — 500 source rows expected; no duplicate assigned IDs.
+Use [full acceptance criteria](project/ACCEPTANCE_CRITERIA.md), [assessment rubric](project/ASSESSMENT_RUBRIC.md) and validation log. Data ready, all D1–D6, correct checks, traceability and own Mettelo delivery repository are mandatory. Material errors block sign-off.
 
-T2 — Paid 0/1/unknown; zero/missing reach excluded from rate.
+## 7. Submit your work
+Create/use your assigned **private repository under the Mettelo GitHub organisation** (recommended naming pattern `MTL-SOLO-DA-092-<github-username>`, unless assigned another name). Never commit your solution to this master challenge. Accept invitation, select owner Mettelo, upload authored files, commit and tag `v1.0-mettelo-submission`. If organisation permission is missing, request provisioning. Submit exact URL, tag and final SHA using the designated Mettelo submission channel. Full [submission guide](submission/SUBMISSION_GUIDE.md) and [final submission template](submission/FINAL_SUBMISSION.md).
 
-T3 — Numerator and denominator use same valid cohort; weighted rate rather than mean of rates.
-
-T4 — Groups with fewer than 10 eligible posts flagged.
-
-T5 — Reconcile totals to source and manually calculate five post checks.
-
-Success means evidence is complete, traceable, repeatable and actionable. No target business improvement is assumed from historical data. Read [acceptance criteria](project/ACCEPTANCE_CRITERIA.md) and [assessment rubric](project/ASSESSMENT_RUBRIC.md).
-
-## 7. Where to work
-
-- [Getting started](project/GETTING_STARTED.md) and [local build](project/LOCAL_BUILD_GUIDE.md)
-- [Business context](project/BUSINESS_CONTEXT.md) and [project brief](project/PROJECT_BRIEF.md)
-- [Data sources](data/DATA_SOURCES.md), [download guide](data/DOWNLOAD_GUIDE.md), [source register](data/SOURCE_REGISTER.md)
-- [Deliverables](project/DELIVERABLES.md), [traceability](project/REQUIREMENTS_TRACEABILITY.md), [success metrics](project/SUCCESS_METRICS.md)
-- [Analysis](analysis/README.md), [outputs](outputs/README.md), [tests](tests/README.md)
-
-## 8. Submission
-
-Use your own authorised workspace/repository; preserve the original Mettelo brief. Complete [submission guide](submission/SUBMISSION_GUIDE.md) and [final submission](submission/FINAL_SUBMISSION.md). Do not share private data, raw restricted files or credentials. Credit Mettelo as the project brief and the original publisher as data source.
+## 8. Project navigation
+[Getting started](project/GETTING_STARTED.md) · [Project brief](project/PROJECT_BRIEF.md) · [Data download](data/DOWNLOAD_GUIDE.md) · [Analysis specification](project/ANALYSIS_SPECIFICATION.md) · [Deliverables](project/DELIVERABLES.md) · [Acceptance](project/ACCEPTANCE_CRITERIA.md) · [Submission](submission/SUBMISSION_GUIDE.md)

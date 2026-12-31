@@ -7,18 +7,12 @@
 - SQL: import a clean CSV into a local engine (DuckDB/SQLite); retain import steps, SQL file and exported results.
 
 ## Exact project workflow
-1. Import semicolon CSV; preserve row ID; profile missing Paid, reach and interactions; distinguish unknown paid from unpaid.
-2. Calculate engaged users/reach for valid positive-reach posts; group by content type and paid status; use sum(engaged users)/sum(reach) on same valid cohort.
-3. Compare volume and median interactions; suppress decision ranking for groups with fewer than 10 valid posts.
-4. Check time-of-day and month descriptively and paid/unpaid within type; report missing data counts.
-5. Recommend two content tests with KPI, target and measurement period; do not imply causality or ROI.
+1. Excel: Data > From Text/CSV, choose semicolon; set Paid missing to Unknown; add sequential post_id rather than treating repeated values as duplicate posts.
+2. Create valid_rate flag and a helper column for eligible reach and engaged; use PivotTable with sums and counts, then divide sum engaged by sum reach; not average post rate. Bucket hours with INT(hour/6) or IF logic.
+3. Build a content-type by paid pivot and time-band by paid pivot; median interactions computed from valid observed interactions, with sample count shown in report.
 
+**Scope**: 500 historical Facebook posts from one brand in 2014; observational; no exposure-level user data, spend or revenue.
 
+**Illustrative calculation:** Group with 120 engaged users and 2,000 reach has 6% engagement per reach; this is not unique audience across posts.
 
-**Expected cleaned grain:** one post; assign source-row post_id. **Columns:** `post_id,type,category,month,weekday,hour,paid,reach,engaged_users,interactions`. Save to `data/processed/clean_data.csv`.
-
-**Output columns:** `segment_type,segment,paid,posts,total_reach,total_engaged,engagement_per_reach,median_interactions,eligible`. Save to `outputs/summary.csv`.
-
-**Worked example — not source data:** Group with 120 engaged users and 2,000 reach has 6% engagement per reach; this is not unique audience across posts.
-
-Use source documentation for definitions. Do not quietly drop rows: record exclusions and reasons. Avoid putting raw external data into your public repository unless redistribution is permitted.
+**Output contract:** [analysis specification](ANALYSIS_SPECIFICATION.md) and [deliverables](DELIVERABLES.md). Export exact required CSVs, not just screenshots. Record excluded rows, preserve source and rerun workflow.
