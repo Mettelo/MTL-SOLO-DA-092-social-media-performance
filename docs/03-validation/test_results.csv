@@ -1,0 +1,6 @@
+test_id,check,expected,actual,status,evidence,action
+T1,"500 source rows expected; no duplicate assigned IDs.","Pass","","NOT_RUN","",""
+T2,"Paid 0/1/unknown; zero/missing reach excluded from rate.","Pass","","NOT_RUN","",""
+T3,"Numerator and denominator use same valid cohort; weighted rate rather than mean of rates.","Pass","","NOT_RUN","",""
+T4,"Groups with fewer than 10 eligible posts flagged.","Pass","","NOT_RUN","",""
+T5,"Reconcile totals to source and manually calculate five post checks.","Pass","","NOT_RUN","",""
