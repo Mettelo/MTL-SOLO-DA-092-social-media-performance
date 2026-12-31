@@ -1,8 +1,5 @@
-# Success metrics
+# Successful project outcome
 
-- 5/5 questions have numerical and evidence-linked answers; if data prevents an answer, report the blocker explicitly.
-- 100% approved source files recorded, opened and mapped. Scope reconciles with documented exceptions.
-- D1–D6 delivered; exact summary/supporting table schemas and three specified charts.
-- Five validation tests executed plus at least five independent source checks; no material unresolved errors.
-- Business decision: Rank content formats separately by paid/unpaid using weighted engaged-users/reach among groups with at least 10 valid posts. Select the highest eligible format/paid segment and a contrasting eligible format or time band; where possible control paid status. Propose a 4-week randomised or balanced scheduling test with measurable engagement-per-reach KPI and baseline, not a guaranteed uplift.
-- Assigned Mettelo delivery repository, exact tag and commit SHA verified. No promised real-world improvements or fabricated KPI target.
+Use 500 historical Facebook posts to recommend two evidence-based content experiments. The manager should be able to identify which formats or publishing windows warrant testing, why the evidence is credible, and how to measure the next campaign.
+
+Success means the three specified business deliverables are present and the [acceptance criteria](ACCEPTANCE_CRITERIA.md) are demonstrably met. The work should support a stakeholder decision backed by actual source evidence. No fictitious real-world impact, promised business improvement or arbitrary accuracy target is required.

@@ -1,3 +1,3 @@
-# Outputs
+# Decision product and recommendation (optional folder)
 
-Follow [exact output contract](../project/DELIVERABLES.md). Required: summary.csv (`segment_type,segment,paid,posts,valid_posts,total_reach,total_engaged,engagement_per_reach,median_interactions,eligible`), `outputs/time_band_summary.csv`, `outputs/format_test_plan.csv`, data_quality.csv, quality_log.csv, report.pdf or report.md. Three charts: Weighted engagement by format and paid flag (eligible n shown); Reach vs engaged by format (same valid cohort); Time-band weighted rate, paid status and sample count. Supporting CSVs have exact schemas and coverage; no empty placeholder result tables except genuinely zero exceptions.
+Place your stakeholder-facing dashboard/report/presentation and recommendation here, or link to their accessible location. Provide reviewable evidence and exports as necessary. Follow [deliverables](../project/DELIVERABLES.md); the optional template files illustrate possible evidence tables, not mandatory separate exports.

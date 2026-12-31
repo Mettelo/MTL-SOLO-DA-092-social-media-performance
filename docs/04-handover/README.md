@@ -1,5 +1,3 @@
-# Handover
+# Stakeholder handover (optional folder)
 
-Create recommendation.md here. Apply the project rule: Rank content formats separately by paid/unpaid using weighted engaged-users/reach among groups with at least 10 valid posts. Select the highest eligible format/paid segment and a contrasting eligible format or time band; where possible control paid status. Propose a 4-week randomised or balanced scheduling test with measurable engagement-per-reach KPI and baseline, not a guaranteed uplift.
-
-Each action gives actual result, denominator, comparator, linked chart/table, review owner, next step, time horizon, follow-up metric and evidence limitation. Do not invent findings or improvement targets.
+Present the evidence-backed recommendation specified in [Deliverable 3](../../project/DELIVERABLES.md). It may be a separate action brief or a clearly labelled section in the stakeholder decision product.
