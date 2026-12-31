@@ -4,7 +4,7 @@
 
 | Local filename | Official source |
 |---|---|
-| `facebook+metrics.zip` | [Open/download](https://archive.ics.uci.edu/static/public/368/facebook+metrics.zip) |
+| `facebook+metrics.zip` | [Save file / open](https://archive.ics.uci.edu/static/public/368/facebook%2Bmetrics.zip) |
 
 **Publisher page:** [Source and documentation](https://archive.ics.uci.edu/dataset/368/facebook+metrics)
 
@@ -22,3 +22,6 @@ Use Download on UCI (15.9 KB); unzip and save dataset_Facebook.csv in data/raw. 
 
 
 Publisher source page checked 31 December 2026. Direct URLs are published links or documented API queries; file payload/availability must still be smoke-tested by owner. No representation of full binary verification is made. Fallback is for the same source/cohort, not interchangeable data.
+
+
+For browser previews or API responses, follow the [download and save-to-file instructions](DOWNLOAD_GUIDE.md).

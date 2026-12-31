@@ -4,7 +4,7 @@
 
 | Local filename | Official source |
 |---|---|
-| `facebook+metrics.zip` | [Open/download](https://archive.ics.uci.edu/static/public/368/facebook+metrics.zip) |
+| `facebook+metrics.zip` | [Save file / open](https://archive.ics.uci.edu/static/public/368/facebook%2Bmetrics.zip) |
 
 **Publisher page:** [Source and documentation](https://archive.ics.uci.edu/dataset/368/facebook+metrics)
 
@@ -27,3 +27,9 @@ Download the archive, extract `dataset_Facebook.csv`, and retain `Facebook_metri
 If Mettelo publishes an approved pack, use that fixed version. If the official route fails and no pack is available, report the project ID, filename and error before beginning. Do not use an unrelated dataset.
 
 Open the file to confirm it contains the expected fields and scope rather than an error page. Record source/version, retrieval date, relevant field mapping and limitations in the analysis or accompanying documentation. Preserve original inputs; do not commit sensitive or restricted files. Use any suitable tool.
+
+## Download the actual file
+
+UCI dataset page → **Download (15.9 KB)**; extract `dataset_Facebook.csv` and `Facebook_metrics.txt`.
+
+Alternatively, right-click the direct file link and select **Save link as…**. If a browser preview or error is displayed, use the named publisher download button. Ensure the saved file is a real ZIP archive, not HTML with a renamed extension. These are publisher-listed download URLs; byte-level validation remains pending.

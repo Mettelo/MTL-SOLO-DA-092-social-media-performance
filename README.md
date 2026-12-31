@@ -17,9 +17,11 @@ Use 500 historical Facebook posts to recommend two evidence-based content experi
 
 **Data availability:** The official source is identified; the exact downloaded payload is still pending validation by Mettelo. Use the approved data pack once available or the specified official download if accessible. If neither opens, report the issue before starting.
 
+**How to download:** Use the direct binary file links below; if they open a preview or error page, open the [publisher's download page](https://archive.ics.uci.edu/dataset/368/facebook%2Bmetrics) and select the named download button. Right-click and choose **Save link as…** if needed.
+
 | Save as | Download / source |
 |---|---|
-| `facebook+metrics.zip` | [Open/download](https://archive.ics.uci.edu/static/public/368/facebook%2Bmetrics.zip) |
+| `facebook+metrics.zip` | [Save file / open](https://archive.ics.uci.edu/static/public/368/facebook%2Bmetrics.zip) |
 
 Download the archive, extract `dataset_Facebook.csv`, and retain `Facebook_metrics.txt` as the dictionary. Required fields: Type, Category, Post Month, Post Weekday, Post Hour, Paid, Lifetime Post Total Reach, Lifetime Engaged Users and Total Interactions. The original CSV may be semicolon-delimited. Use the publisher's download button if the direct ZIP does not open.
 
